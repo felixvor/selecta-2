@@ -14,7 +14,7 @@ def emit(**data):
 
 
 def ready():
-    root=Path('Modelle') if Path('Modelle').is_dir() else Path('local/windows-models')
+    root=Path('Modelle') if Path('Modelle').is_dir() else Path('../local/windows-models')
     if 'setup' in sys.argv:
         for name,digest in json.loads(Path('models-win.json').read_text()).items():
             with (root/name).open('rb') as f:

@@ -14,17 +14,28 @@ import webview
 from win_library import database,Index,scan,folder_stats
 
 FROZEN=getattr(sys,'frozen',False)
-BASE=Path(sys.executable if FROZEN else __file__).resolve().parent
+BASE=Path(sys.executable).resolve().parent if FROZEN else Path(__file__).resolve().parents[1]
 RES=Path(__file__).resolve().parent
 HOME=BASE/'Daten' if FROZEN else BASE/'local/desktop-data'
-ENGINE=BASE/'Analyse' if FROZEN else BASE
-PACK=ENGINE/'Modelle' if FROZEN else ENGINE/'local/windows-models'
+ENGINE=BASE/('Analyse' if FROZEN else 'engine')
+PACK=ENGINE/'Modelle' if FROZEN else BASE/'local/windows-models'
+MANIFEST=(RES if FROZEN else ENGINE)/'models-win.json'
 WSL=['wsl.exe','--exec','bash','gpu.sh']
 HIDDEN=subprocess.CREATE_NO_WINDOW
 
 
+def unblock():
+    """Windows marks files from a downloaded ZIP, and .NET then refuses to load the window DLLs."""
+    for root in (RES,ENGINE):
+        for p in root.rglob('*'):
+            try:
+                os.remove(f'{p}:Zone.Identifier')
+            except OSError:
+                pass
+
+
 def check_pack():
-    for name,digest in json.loads((RES/'models-win.json').read_text()).items():
+    for name,digest in json.loads(MANIFEST.read_text()).items():
         with (PACK/name).open('rb') as f:
             if hashlib.file_digest(f,'sha256').hexdigest()!=digest:
                 raise RuntimeError(f'Damaged model · {name}. Extract the package again.')
@@ -109,7 +120,7 @@ class App:
         state=probe(WSL+['status'])
         return dict(gpu=gpu or next((l[5:] for l in state.splitlines() if l.startswith('card=')),''),
                     cuda='cuda-ok' in state,cpu='cpu-ok' in state,wsl='wsl-ok' in state,
-                    models=all((PACK/f).is_file() for f in json.loads((RES/'models-win.json').read_text())))
+                    models=all((PACK/f).is_file() for f in json.loads(MANIFEST.read_text())))
 
     def folders(self):
         db=database(HOME)
@@ -216,6 +227,8 @@ class App:
 
 def main():
     HOME.mkdir(exist_ok=True,parents=True)
+    if FROZEN:
+        unblock()
     api=App()
     if '--gpu-test' in sys.argv:
         api._lock.acquire()

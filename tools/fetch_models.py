@@ -7,7 +7,7 @@ feature-extractors/musicnn/msd-musicnn-1
 classification-heads/deam/deam-msd-musicnn-2
 classification-heads/mood_aggressive/mood_aggressive-discogs-effnet-1
 classification-heads/mood_relaxed/mood_relaxed-discogs-effnet-1""".splitlines()
-directory = Path('local/windows-models')
+directory = Path(__file__).resolve().parents[1]/'local/windows-models'
 directory.mkdir(exist_ok=True, parents=True)
 for path in paths:
     out = directory/(path.split('/')[-1]+'.onnx')

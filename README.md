@@ -116,28 +116,37 @@ Inference uses ONNX Runtime with Float32 models, on CUDA or CPU.
 
 You need Python 3.14 on Windows. The model files are not part of the
 repository: copy `Analyse/Modelle` from the release ZIP into
-`local/windows-models`. (`fetch_models.py` and `export_muq.py` document where
+`local/windows-models`. (`tools/fetch_models.py` and `tools/export_muq.py` document where
 they come from.)
 
 ```powershell
 py -3.14 -m venv local\winenv
 local\winenv\Scripts\activate
 pip install -r requirements.txt
-python build_windows.py          # creates local\Selecta-2-Windows-x64.zip
+python tools\build_windows.py    # creates local\Selecta-2-Windows-x64.zip
 ```
 
-To run without packaging: `python build_windows.py --ui`, then
-`python desktop.py`.
+To run without packaging: `python tools\build_windows.py --ui`, then
+`python app\desktop.py`.
 
 Tests and screenshots (need Node.js and Edge):
 
 ```powershell
-python -m unittest test_win_library
-npm install
-python build_windows.py --ui
-node desktop_test.cjs
-node scripts/make_screens.cjs
+python -m unittest discover -s tests
+npm install --prefix tests
+python tools\build_windows.py --ui
+node tests\desktop_test.cjs
+node tests\make_screens.cjs
 ```
+
+## Layout
+
+| Folder | Content |
+|---|---|
+| `app/` | Windows app: library, search, ranking, user interface |
+| `engine/` | Audio analysis running in WSL (CUDA or CPU) |
+| `tools/` | Build and model scripts |
+| `tests/` | Tests and screenshot generator |
 
 ## Dependencies & license
 

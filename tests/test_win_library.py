@@ -4,8 +4,10 @@ import json
 from pathlib import Path
 import tempfile
 import threading
+import sys
 import unittest
 import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'app'))
 from win_library import database, folder_stats, Index, scan
 
 

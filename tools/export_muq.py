@@ -1,6 +1,7 @@
 """Build-time only. Export the exact hidden-state readout used in muq_features.py."""
 from pathlib import Path
-import sys
+import os, sys
+os.chdir(Path(__file__).resolve().parents[1])
 sys.path.append('local/export-deps')
 from muq import MuQ
 import torch, numpy as np
