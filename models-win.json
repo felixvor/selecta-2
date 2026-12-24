@@ -1,0 +1,10 @@
+{
+  "deam-msd-musicnn-2.onnx": "2cb8f33f188d73fcb651f7c065b049959166c7852f454a59c13e66fe2c092bde",
+  "discogs-effnet-bsdynamic-1.onnx": "a280825b334797cf677939db8cd5762c0392aedd0ca6415dbc1cd083f045e43c",
+  "discogs_track_embeddings-effnet-bs64-1.onnx": "121cec42cf2f2973d9eb86aa1e65a88c5e18087d8faf1a96ddde577fb0a53fa0",
+  "filters.npz": "1d7ab1e1ffff1eee2f0f639ebd9672a9ff23d47b3fc237f0f495a6ee467cbaf3",
+  "mood_aggressive-discogs-effnet-1.onnx": "de36550b5d1660791ad732ed6de6ebfdc3e65dcf50b928b2578ddf103dbfb400",
+  "mood_relaxed-discogs-effnet-1.onnx": "8ba6515a1e5943a72b3b475e3a25fc7a2ff04142c3eaa6aa0716fca371efdfff",
+  "msd-musicnn-1.onnx": "49668ffec47e52e94b96f45930bb46a28a1368d4bdfb5c05378fa834aca616e1",
+  "muq-mid.onnx": "49b7502bb7d001d2c15796c95220efe1c022c5fa69cf1aa9457760979cc6c237"
+}

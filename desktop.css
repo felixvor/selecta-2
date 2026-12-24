@@ -1,0 +1,44 @@
+#library{width:min(650px,95vw);max-height:90vh}
+#library p{color:#c1cbd9;font-size:13px}
+#library hr{border:0;border-top:1px solid var(--edge);margin:18px 0}
+#library .commands,.folder{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.folder{padding:10px 0;border-top:1px solid var(--edge)}
+.folder label{flex:1;min-width:170px;overflow-wrap:anywhere}
+.folder small{display:block;margin-left:23px}
+
+#library progress{width:100%;accent-color:var(--mint);margin-bottom:10px}
+#library #progress{overflow-wrap:anywhere}
+#analyze{background:var(--mint);color:#08241b}
+
+body.empty>:is(nav,main,#decks,#panel){display:none}
+body.empty #query{visibility:hidden}
+body.empty #searchBox{display:none}
+body.empty:after{content:"Open Library to add a music folder and start analysis.";margin:auto;color:var(--dim)}
+#manage{color:var(--mint)}
+#searchBox{max-width:38vw}
+.switch{margin-left:auto;display:flex;align-items:center;gap:6px;cursor:pointer}
+#devicePanel{padding:12px 14px;background:#172e29;color:var(--mint);border-radius:8px;margin:12px 0}
+#devicePanel.warn{background:#33281f;color:#ffc17d}
+#deviceHint:empty{display:none}
+#deviceHint{display:block;color:inherit;margin-top:3px}
+#progress:empty{display:none}
+#setupGpu{background:var(--mint);color:#08241b}
+#folders{max-height:28vh;overflow-y:auto}
+
+#library form{margin-bottom:16px}
+#library form h2{font-size:21px}
+#library .commands{justify-content:space-between}
+#library .actions{justify-content:flex-end;margin-top:16px}
+#library .coverage{margin:12px 0 0;color:var(--mint);font-weight:600}
+#folders{margin-top:16px}
+.folder label{cursor:pointer}
+.folder input{vertical-align:middle}
+.trash,#database{display:inline-flex;align-items:center;gap:7px;background:transparent;padding:7px}
+.trash{color:#ff858b;border-color:transparent}
+.trash svg,#database svg{color:inherit}
+.trash:hover:enabled{background:#46232e;border-color:#a64656}
+#database{color:var(--blue);font-size:12px}
+#library :is(#analyze,#setupGpu):hover{background:#a1f5d4}
+#library #bar{accent-color:var(--blue)}
+#library progress{height:9px}
+body.empty #journey{display:none}

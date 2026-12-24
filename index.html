@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selecta 2</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+ <strong><svg class="mark" aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="currentColor"><path fill-rule="evenodd" d="M34 3H12C6 3 2 7 2 12s4 9 10 9h11a2 2 0 0 1 0 4H7l-5 8h22c6 0 10-4 10-9s-4-9-10-9H13a2 2 0 0 1 0-4h16zM15 15v6l6-3z"/></svg>SELECTA</strong>
+ <div id="searchBox">
+  <input type="search" id="query" placeholder="Search artist or title…" autocomplete="off" aria-label="Search tracks" aria-controls="results" aria-expanded="false">
+  <kbd>/</kbd>
+  <div id="matches" hidden><div id="results"></div><small>↑ ↓ Navigate　 Enter Select　 Shift + Enter Set destination</small></div>
+ </div>
+ <small id="count"></small><div class="grow"></div>
+ <label id="level" title="Volume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" type="range" min="0" max="1" step=".01" value=".45" aria-label="Volume"></label>
+ <button id="guide" title="Help and shortcuts" aria-label="Help and shortcuts">?</button>
+</header>
+<section id="decks">
+ <article id="current"><div class="info"><div><small>CURRENT</small><div id="statsA"></div></div><button id="back">↶ Back</button></div></article>
+ <article id="route" tabindex="0" hidden><div class="info"><div><small>DESTINATION</small><div id="statsB"></div></div><button id="direct"></button><button id="clear" aria-label="Clear destination" title="Clear destination">×</button></div></article>
+</section>
+<div id="journey" hidden><button id="towardA"></button><input id="priority" type="range" min="-4" max="4" value="0" aria-label="Destination priority"><button id="towardB"></button><button id="center">Center</button></div>
+<nav><h1 id="mainTitle"></h1><small id="total"></small><div class="grow"></div>
+<div class="group" title="Filter by tempo. Click the value to reset."><button id="slower" aria-label="Slower">−</button><button id="tempo"></button><button id="faster" aria-label="Faster">+</button></div>
+<div class="group" title="Filter by intensity relative to the current track. Click the value to reset."><button id="down" aria-label="Lower energy">−</button><button id="lift"></button><button id="up" aria-label="Higher energy">+</button></div>
+<button id="tune" aria-expanded="false" aria-controls="panel">Ranking</button></nav>
+<section id="panel" hidden><div class="explain"><span>Higher values give a feature more influence on the score. Zero turns it off. Filters always apply.</span><button id="defaults">Reset ranking</button></div><div id="weights"></div><small id="status" role="status">Sound compares tone and production. Energy compares intensity. Hover over a feature for details.</small></section>
+<main><div id="columns" class="row"></div><div id="list"></div></main>
+<dialog id="tips"><form method="dialog"><h2>Keyboard &amp; mouse</h2><button aria-label="Close">×</button></form>
+<dl>
+ <dt>Type or /</dt><dd>Search</dd>
+ <dt>↑ ↓</dt><dd>Navigate results</dd>
+ <dt>Enter · Double-click</dt><dd>Select track</dd>
+ <dt>Shift + Enter</dt><dd>Set search result as destination</dd>
+ <dt>Space · Cover</dt><dd>Preview or pause</dd>
+ <dt>Waveform</dt><dd>Preview from here</dd>
+ <dt>← →</dt><dd>Seek ±10 s on waveform, otherwise adjust energy or destination priority</dd>
+ <dt>Shift + ← →</dt><dd>Adjust energy filter</dd>
+ <dt>, and .</dt><dd>Filter by BPM</dd>
+ <dt>1–6 · + / −</dt><dd>Choose and adjust ranking weight</dd>
+ <dt>Esc</dt><dd>Close or clear destination</dd>
+</dl>
+</dialog>
+<script src="local/data.js"></script><script src="local/media.js"></script><script src="score.js"></script><script src="app.js"></script><script src="player.js"></script></body></html>

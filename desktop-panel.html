@@ -1,0 +1,19 @@
+<dialog id="library" aria-labelledby="libraryTitle">
+<form method="dialog"><h2 id="libraryTitle">Music library</h2><button aria-label="Close">×</button></form>
+<div class="commands"><small>Checked folders are included in search and analysis.<br>MP3 files only. Subfolders are skipped.</small>
+<button id="addFolder">＋ Add folder</button></div>
+<div id="folders"></div>
+<div class="coverage"><div id="coverage"></div><progress id="coverageBar" max="100" value="0" aria-label="Library coverage"></progress></div>
+<div class="commands"><small>One database for all folders</small>
+<button id="database" title="Show library.sqlite in File Explorer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8Z"/></svg> Show database</button></div>
+<hr>
+<div class="commands"><h2>Analysis</h2><label class="switch"><input type="checkbox" id="accelerate" checked disabled> GPU acceleration</label></div>
+<div id="devicePanel"><b id="hardware">Detecting device…</b><small id="deviceHint"></small></div>
+<small>Checks for new and changed tracks and repairs incomplete results. Keeps valid analysis and leaves your MP3s untouched.</small>
+<p id="progress" role="status"></p><progress id="bar" hidden aria-label="Current analysis"></progress>
+<div class="commands actions">
+<button id="refreshDevice">Check again</button>
+<button id="setupGpu" hidden>Set up analysis</button>
+<button id="analyze" disabled>Start analysis</button>
+<button id="cancel" hidden>Stop after this track</button></div>
+</dialog>

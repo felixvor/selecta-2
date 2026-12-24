@@ -1,0 +1,12 @@
+essentia-tensorflow==2.1b6.dev1438
+flatbuffers==26.12.11
+mpmath==1.3.0
+mutagen==1.48.1
+numpy==2.5.1
+onnxruntime==1.24.4
+packaging==26.4
+pillow==13.0.0
+protobuf==7.37.1
+pyyaml==6.0.5
+six==1.17.0
+sympy==1.14.0
